@@ -91,10 +91,46 @@ def _migrate_assets_table_if_needed() -> None:
     models.Asset.__table__.drop(bind=engine)
 
 
+def _migrate_users_table_if_needed() -> None:
+    """开发期辅助：为用户表补充新增的可空字段。"""
+    from sqlalchemy.schema import CreateColumn
+
+    inspector = inspect(engine)
+    if not inspector.has_table("users"):
+        return
+
+    existing_cols = {c["name"] for c in inspector.get_columns("users")}
+    expected = {c.name: c for c in models.User.__table__.columns}
+    missing = set(expected.keys()) - existing_cols
+    if not missing:
+        return
+    nullable_missing = [m for m in missing if expected[m].nullable]
+    if len(nullable_missing) != len(missing):
+        print(f"[migrate] users 表缺少不可空字段: {missing}，请手动迁移", flush=True)
+        return
+    with engine.begin() as conn:
+        for name in nullable_missing:
+            col = expected[name]
+            ddl = str(CreateColumn(col).compile(dialect=engine.dialect))
+            conn.execute(text(f"ALTER TABLE users ADD COLUMN {ddl}"))
+    print(f"[migrate] 已为 users 安全添加新字段: {missing}", flush=True)
+
+
 DEFAULT_ADMINS: list[tuple[str, str, str]] = [
     # (username, password, nickname)
     ("xingzheng", "xingzheng888", "超级管理员"),
+    ("finance", "finance888", "财务档案"),
+    ("hr", "hr888", "人事档案"),
+    ("contract", "contract888", "合同档案"),
 ]
+
+DEFAULT_ROLES = {
+    "DAIL": "admin",
+    "xingzheng": "admin",
+    "finance": "finance",
+    "hr": "hr",
+    "contract": "contract",
+}
 
 
 def _ensure_default_admin() -> None:
@@ -121,6 +157,7 @@ def _ensure_default_admin() -> None:
                 legacy.username = primary_username
                 legacy.password_hash = hash_password(primary_password)
                 legacy.nickname = "超级管理员"
+                legacy.role = DEFAULT_ROLES.get(primary_username, "admin")
                 legacy.is_active = True
                 db.commit()
                 print(
@@ -133,6 +170,7 @@ def _ensure_default_admin() -> None:
                         username=primary_username,
                         password_hash=hash_password(primary_password),
                         nickname="超级管理员",
+                        role=DEFAULT_ROLES.get(primary_username, "admin"),
                         is_active=True,
                     )
                 )
@@ -141,6 +179,9 @@ def _ensure_default_admin() -> None:
                     f"[init] 已创建默认管理员账号: {primary_username} / {primary_password}",
                     flush=True,
                 )
+        elif not getattr(existing, "role", None):
+            existing.role = DEFAULT_ROLES.get(primary_username, "admin")
+            db.commit()
 
         # 其他内置超级管理员账号：仅在不存在时创建
         for username, password, nickname in DEFAULT_ADMINS:
@@ -152,12 +193,17 @@ def _ensure_default_admin() -> None:
                 .first()
             )
             if exists:
+                expected_role = DEFAULT_ROLES.get(username)
+                if expected_role and not getattr(exists, "role", None):
+                    exists.role = expected_role
+                    db.commit()
                 continue
             db.add(
                 models.User(
                     username=username,
                     password_hash=hash_password(password),
                     nickname=nickname or "超级管理员",
+                    role=DEFAULT_ROLES.get(username, "user"),
                     is_active=True,
                 )
             )
@@ -175,6 +221,7 @@ def on_startup() -> None:
     """启动时自动建表（开发期方便，生产建议用 Alembic 迁移）。"""
     _check_db_or_exit()
     _migrate_assets_table_if_needed()
+    _migrate_users_table_if_needed()
     Base.metadata.create_all(bind=engine)
     _ensure_default_admin()
 

@@ -2,20 +2,42 @@
   <div class="assets-table">
     <div class="filter-bar">
       <form class="filter-row" @submit.prevent="onSearch" autocomplete="off">
-        <!-- 左侧：新增 -->
+        <!-- 左侧：新增 / Excel 导入 -->
         <div class="actions-left">
-          <el-tooltip content="新增资产" placement="top">
+          <el-tooltip content="新增档案" placement="top">
             <button
               type="button"
               class="svg-icon-btn add-btn"
               @click="openCreate"
-              aria-label="新增资产"
+              aria-label="新增档案"
             >
               <svg viewBox="0 0 1024 1024" width="22" height="22" aria-hidden="true">
                 <path d="M469.332942 469.332942V298.751751a42.623964 42.623964 0 1 1 85.333262 0V469.332942h170.581192a42.623964 42.623964 0 1 1 0 85.333262H554.666204v170.581192a42.623964 42.623964 0 1 1-85.333262 0V554.666204H298.751751a42.623964 42.623964 0 1 1 0-85.333262H469.332942z m477.866269 312.533073a42.666631 42.666631 0 0 1-72.533273-45.055962A424.959646 424.959646 0 0 0 938.665884 511.999573c0-235.647804-191.018507-426.666311-426.666311-426.666311S85.333262 276.35177 85.333262 511.999573s191.018507 426.666311 426.666311 426.666311a424.447646 424.447646 0 0 0 225.578479-64.426613 42.666631 42.666631 0 0 1 45.183962 72.405273A509.780909 509.780909 0 0 1 511.999573 1023.999147C229.247809 1023.999147 0 794.751338 0 511.999573S229.247809 0 511.999573 0s511.999573 229.247809 511.999574 511.999573a510.719574 510.719574 0 0 1-76.799936 269.866442z"/>
               </svg>
             </button>
           </el-tooltip>
+          <el-tooltip content="Excel 智能导入档案" placement="top">
+            <button
+              type="button"
+              class="svg-icon-btn import-btn"
+              @click="openImport"
+              aria-label="Excel 智能导入档案"
+            >
+              <svg viewBox="100 60 824 800" width="22" height="22" aria-hidden="true">
+                <path d="M840.871012 682.73478H609.004445c-19.482868 0-36.629203-17.107413-36.629204-36.670558 0-19.643421 17.147551-36.7557 36.629204-36.7557h231.866567c19.563145 0 36.629203 17.111062 36.629203 36.7557 0 19.561929-17.066059 36.670558-36.629203 36.670558z"/>
+                <path d="M744.340928 562.81747l-109.812199 110.17466c-9.822927 7.325841-19.563145 9.784005-26.808709 9.784005v-0.041355c-9.822927 0-19.565577-2.415593-24.478257-9.781572-14.650465-14.65533-14.650465-36.750834 0-51.406165l109.817064-110.094383c14.650465-14.73439 36.629203-14.73439 51.282101 0 14.651681 14.612759 14.651681 36.669342 0 51.36481z"/>
+                <path d="M744.742311 783.048807c-7.323408 4.951602-17.066059 9.784005-26.888986 9.784005-9.658725 0-19.485301-2.374239-24.314055-9.784005l-109.893692-110.055461c-14.652898-14.694252-14.652898-36.711912 0-51.445087 14.65533-14.612759 36.629203-14.612759 51.204257 0l109.893692 110.135738c14.650465 14.731958 14.650465 36.750834-0.001216 51.36481z"/>
+                <path d="M857.939503 531.057159c-1.448626 0.440305-3.057806 0-4.027206-1.250367-12.880733-16.986998-42.107468-54.785076-56.997546-69.799219-19.969393-20.328204-47.179484-31.821126-75.601021-31.821126a105.885947 105.885947 0 0 0-75.675217 31.821126l-109.836525 110.257369c-14.652898 14.652898-24.433254 34.256181-29.283901 53.819326-2.478842 7.324624-2.478842 14.652898-2.478842 21.979954 0 7.325841 0 14.611543 2.478842 22.020093 4.850648 19.563145 14.631004 39.12629 29.283901 53.818109l107.419716 110.135738c21.978738 22.020093 46.374286 31.801665 75.677649 31.801665 28.419105-0.121631 55.551352-11.553737 75.596156-31.801665 16.667109-14.812234 44.523061-52.131086 57.081471-69.357698a3.421483 3.421483 0 0 1 3.945713-1.247935c1.448626 0.442737 2.415593 1.811087 2.415593 3.381345 0 55.794614-45.487596 101.481685-101.200717 101.481685H339.26074c-55.65109 0-101.220178-45.687071-101.220179-101.481685V277.614453c0-55.852997 45.569089-101.481685 101.220179-101.481685h419.893639c55.629196 0 101.198285 45.627472 101.198285 101.481685v250.060146c0 1.488765-0.966967 2.896036-2.413161 3.38256z"/>
+                <path d="M297.777239 132.444096c-56.114504 0-102.487574 46.514162-102.487574 102.80868v518.839317c0 7.406117 0 14.69182 2.454515 24.474608C166.003331 761.499426 146.499785 729.619917 146.499785 692.94571V196.068104c0-53.842435 43.916122-97.880189 97.616249-97.880189h424.706582c29.22187 0 56.114504 14.69182 73.180563 34.256181H297.777239z"/>
+              </svg>
+            </button>
+          </el-tooltip>
+          <el-button class="ledger-btn" size="small" @click="onExportYearLedger">
+            年度台账
+          </el-button>
+          <el-button class="ledger-btn" size="small" @click="onExportMonthLedger">
+            月度台账
+          </el-button>
         </div>
 
         <!-- 右侧：关键词输入框 + 查询 + 重置 -->
@@ -76,8 +98,11 @@
         class="gold-table"
         :header-cell-class-name="() => 'gold-header-cell'"
       >
-        <el-table-column prop="asset_code" label="资产编号" width="200" fixed="left" />
-        <el-table-column prop="asset_class" label="大类" width="80">
+        <el-table-column prop="asset_code" label="档案编号" width="190" fixed="left" />
+        <el-table-column prop="org_code" label="公司" width="90">
+          <template #default="{ row }">{{ orgName(row.org_code) }}</template>
+        </el-table-column>
+        <el-table-column prop="asset_class" label="分类" width="80">
           <template #default="{ row }">
             <span class="class-badge" :data-class="row.asset_class">
               <span class="class-badge__dot"></span>
@@ -85,28 +110,35 @@
             </span>
           </template>
         </el-table-column>
-        <el-table-column prop="category" label="分类" width="110" />
-        <el-table-column prop="brand" label="品牌" width="90" />
-        <el-table-column prop="model" label="型号" min-width="140" show-overflow-tooltip />
-        <el-table-column prop="serial_number" label="SN" width="130" show-overflow-tooltip />
-        <el-table-column prop="specification" label="规格" min-width="180" show-overflow-tooltip />
-        <el-table-column label="购置日期" width="110">
+        <el-table-column prop="category" label="档案类别" width="110" />
+        <el-table-column prop="model" label="文件名称" min-width="160" show-overflow-tooltip />
+        <el-table-column prop="brand" label="相对方/对象" width="130" show-overflow-tooltip />
+        <el-table-column prop="serial_number" label="文号/合同号" width="130" show-overflow-tooltip />
+        <el-table-column prop="access_level" label="权限" width="90">
+          <template #default="{ row }">
+            <el-tag size="small" :type="accessTag(row.access_level)">
+              {{ accessName(row.access_level) }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column prop="specification" label="摘要" min-width="180" show-overflow-tooltip />
+        <el-table-column label="归档/生效日期" width="120">
           <template #default="{ row }">{{ fmtDate(row.purchase_date) }}</template>
         </el-table-column>
-        <el-table-column prop="supplier" label="供应商" width="120" show-overflow-tooltip />
+        <el-table-column prop="supplier" label="经办人" width="100" show-overflow-tooltip />
         <el-table-column prop="price" label="金额" width="100" align="right">
           <template #default="{ row }">
             {{ row.price != null ? `¥ ${Number(row.price).toFixed(2)}` : '—' }}
           </template>
         </el-table-column>
-        <el-table-column label="保修至" width="110">
+        <el-table-column label="到期/截止" width="110">
           <template #default="{ row }">{{ fmtDate(row.warranty_until) }}</template>
         </el-table-column>
         <el-table-column prop="location" label="存放位置" width="110" show-overflow-tooltip />
-        <el-table-column prop="owner" label="使用人" width="90">
+        <el-table-column prop="owner" label="保管人" width="90">
           <template #default="{ row }">{{ row.owner || '—' }}</template>
         </el-table-column>
-        <el-table-column prop="department" label="部门" width="100">
+        <el-table-column prop="department" label="归属部门" width="100">
           <template #default="{ row }">{{ row.department || '—' }}</template>
         </el-table-column>
         <el-table-column prop="status" label="状态" width="80">
@@ -142,10 +174,10 @@
                 </button>
               </el-tooltip>
               <el-popconfirm
-                title="确定删除该资产？"
+                title="确定删除该档案？"
                 :icon="null"
                 :hide-icon="true"
-                popper-class="delete-asset-popconfirm"
+                popper-class="confirm-inline-popconfirm"
                 @confirm="onDelete(row)"
               >
                 <template #reference>
@@ -188,6 +220,11 @@
 
     <AssetQrDialog v-model="qrVisible" :asset="qrAsset" />
 
+    <AssetImportDialog
+      v-model="importVisible"
+      @imported="onImported"
+    />
+
     <el-dialog
       v-model="dialogVisible"
       width="75vw"
@@ -218,11 +255,29 @@
                 <path d="M768 85.333333a128 128 0 0 1 128 128v597.333334a128 128 0 0 1-128 128H256a128 128 0 0 1-128-128V213.333333a128 128 0 0 1 128-128h512z m0 64H256a64 64 0 0 0-64 64v597.333334a64 64 0 0 0 64 64h512a64 64 0 0 0 64-64V213.333333a64 64 0 0 0-64-64z" fill="currentColor"/>
               </svg>
             </span>
-            基础信息
+            档案信息
           </div>
           <el-row :gutter="20">
             <el-col :span="6">
-              <el-form-item label="资产大类" prop="asset_class">
+              <el-form-item label="公司" prop="org_code">
+                <el-select
+                  v-model="form.org_code"
+                  placeholder="请选择"
+                  style="width: 100%"
+                  :disabled="editing"
+                  @change="onClassChange"
+                >
+                  <el-option
+                    v-for="o in orgUnits"
+                    :key="o.code"
+                    :label="`${o.name} - ${o.code}`"
+                    :value="o.code"
+                  />
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="6">
+              <el-form-item label="文件分类" prop="asset_class">
                 <el-select
                   v-model="form.asset_class"
                   placeholder="请选择"
@@ -239,8 +294,8 @@
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-col :span="9">
-              <el-form-item label="资产编号" prop="asset_code">
+            <el-col :span="8">
+              <el-form-item label="档案编号" prop="asset_code">
                 <el-input
                   v-model="form.asset_code"
                   placeholder="留空将自动生成"
@@ -256,14 +311,9 @@
                 </el-input>
               </el-form-item>
             </el-col>
-            <el-col :span="5">
-              <el-form-item label="分类" prop="category">
-                <el-input v-model="form.category" placeholder="如 笔记本" />
-              </el-form-item>
-            </el-col>
             <el-col :span="4">
-              <el-form-item label="品牌">
-                <el-input v-model="form.brand" placeholder="如 联想" />
+              <el-form-item label="档案类别" prop="category">
+                <el-input v-model="form.category" placeholder="如 合同" />
               </el-form-item>
             </el-col>
           </el-row>
@@ -277,22 +327,29 @@
                 <path d="M468.906667 57.941333a68.394667 68.394667 0 0 1 86.165333 0l399.936 322.624c30.058667 24.234667 35.136 68.693333 11.328 99.328a69.269333 69.269333 0 0 1-37.802667 24.768l-3.712 0.810667 0.021334 361.514667c0 59.370667-44.48 108.48-102.528 113.877333l-4.736 0.362667-4.949334 0.106666H211.370667c-59.84 0-109.056-47.808-112.106667-109.312l-0.106667-5.034666-0.021333-361.514667-2.453333-0.490667c-29.696-6.848-52.16-33.088-53.909334-64.96L42.666667 436.010667c0-21.610667 9.685333-42.026667 26.325333-55.466667z m46.72 50.026667a5.76 5.76 0 0 0-7.253334 0L108.864 431.146667a6.058667 6.058667 0 0 0-2.218667 4.693333c0 3.328 2.624 6.016 5.866667 6.016h18.816c17.536-0.021333 31.744 14.506667 31.744 32.405333v392.533334l0.064 3.392C164.437333 896.533333 185.792 917.333333 211.712 917.333333h599.765333l3.328-0.085333c25.770667-1.322667 46.101333-23.146667 46.101334-49.621333V474.282667c0-17.92 14.208-32.426667 31.744-32.426667h18.816c1.792 0 3.477333-0.832 4.608-2.261333a6.101333 6.101333 0 0 0-0.96-8.426667z m138.133333 564.693333a32 32 0 0 1-3.754667 45.098667C610.858667 750.890667 568.106667 768 522.666667 768c-45.44 0-88.192-17.109333-127.36-50.24a32 32 0 1 1 41.386666-48.853333C464.704 692.650667 493.056 704 522.666667 704c29.589333 0 57.941333-11.349333 85.973333-35.093333a32 32 0 0 1 45.12 3.754666z" fill="currentColor"/>
               </svg>
             </span>
-            规格信息
+            文件内容
           </div>
           <el-row :gutter="20">
             <el-col :span="7">
-              <el-form-item label="型号">
-                <el-input v-model="form.model" placeholder="如 ThinkPad T14s" />
+              <el-form-item label="文件名称">
+                <el-input v-model="form.model" placeholder="如 劳动合同" />
               </el-form-item>
             </el-col>
             <el-col :span="7">
-              <el-form-item label="SN">
-                <el-input v-model="form.serial_number" placeholder="序列号 / SN" />
+              <el-form-item label="相对方/对象">
+                <el-input v-model="form.brand" placeholder="如 客户/员工/供应商" />
               </el-form-item>
             </el-col>
             <el-col :span="10">
-              <el-form-item label="规格">
-                <el-input v-model="form.specification" placeholder="如 R7-7840U/16GB/512GB" />
+              <el-form-item label="文号/合同号">
+                <el-input v-model="form.serial_number" placeholder="原始编号，可选" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="摘要">
+                <el-input v-model="form.specification" placeholder="文件要点、事项范围或补充说明" />
               </el-form-item>
             </el-col>
           </el-row>
@@ -309,12 +366,12 @@
                 <path d="M511.253333 353.834667a32 32 0 0 1 32.704 31.274666l7.957334 357.162667a32 32 0 0 1-63.978667 1.429333l-7.978667-357.162666a32 32 0 0 1 31.296-32.704z" fill="currentColor"/>
               </svg>
             </span>
-            财务与时间
+            台账信息
           </div>
           <el-row :gutter="20">
             <el-col :span="7">
-              <el-form-item label="供应商">
-                <el-input v-model="form.supplier" placeholder="如 联想官网" />
+              <el-form-item label="经办人">
+                <el-input v-model="form.supplier" placeholder="经办人姓名" />
               </el-form-item>
             </el-col>
             <el-col :span="5">
@@ -334,7 +391,7 @@
               </el-form-item>
             </el-col>
             <el-col :span="6">
-              <el-form-item label="购置日期">
+                <el-form-item label="归档/生效日期">
                 <el-date-picker
                   v-model="form.purchase_date"
                   type="date"
@@ -345,7 +402,7 @@
               </el-form-item>
             </el-col>
             <el-col :span="6">
-              <el-form-item label="保修至">
+                <el-form-item label="到期/截止">
                 <el-date-picker
                   v-model="form.warranty_until"
                   type="date"
@@ -368,12 +425,23 @@
                 <path d="M917.333333 488.106667a32 32 0 0 1 0 64H356.096a32 32 0 0 1 0-64H917.333333z" fill="currentColor"/>
               </svg>
             </span>
-            归属与状态
+            权限与归属
           </div>
           <el-row :gutter="20">
             <el-col :span="6">
               <el-form-item label="存放位置">
-                <el-input v-model="form.location" placeholder="如 库房" />
+                <el-input v-model="form.location" placeholder="如 档案柜 A-01" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="6">
+              <el-form-item label="权限级别">
+                <el-select v-model="form.access_level" style="width: 100%">
+                  <el-option label="普通" value="general" />
+                  <el-option label="合同" value="contract" />
+                  <el-option label="财务" value="finance" />
+                  <el-option label="人事" value="hr" />
+                  <el-option label="机密" value="confidential" />
+                </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="6">
@@ -387,28 +455,28 @@
                   <template #prefix>
                     <i class="status-dot" :class="`dot-${statusKey(form.status)}`"></i>
                   </template>
-                  <el-option label="在用" value="在用">
-                    <i class="status-dot dot-active"></i><span>在用</span>
+                  <el-option label="归档" value="归档">
+                    <i class="status-dot dot-active"></i><span>归档</span>
                   </el-option>
-                  <el-option label="闲置" value="闲置">
-                    <i class="status-dot dot-idle"></i><span>闲置</span>
+                  <el-option label="待归档" value="待归档">
+                    <i class="status-dot dot-idle"></i><span>待归档</span>
                   </el-option>
-                  <el-option label="维修" value="维修">
-                    <i class="status-dot dot-repair"></i><span>维修</span>
+                  <el-option label="借阅中" value="借阅中">
+                    <i class="status-dot dot-repair"></i><span>借阅中</span>
                   </el-option>
-                  <el-option label="报废" value="报废">
-                    <i class="status-dot dot-scrap"></i><span>报废</span>
+                  <el-option label="作废" value="作废">
+                    <i class="status-dot dot-scrap"></i><span>作废</span>
                   </el-option>
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="6">
-              <el-form-item label="使用人">
+              <el-form-item label="保管人">
                 <el-input v-model="form.owner" />
               </el-form-item>
             </el-col>
             <el-col :span="6">
-              <el-form-item label="部门">
+              <el-form-item label="归属部门">
                 <el-input v-model="form.department" />
               </el-form-item>
             </el-col>
@@ -455,7 +523,7 @@
                 >
                   <!-- 空状态 -->
                   <div class="files-empty" v-if="!displayFiles.length">
-                    <div class="files-empty-title">点击上传附件</div>
+                    <div class="files-empty-title">点击上传档案文件</div>
                     <div class="files-empty-sub">
                       支持拖拽 · 单文件最大 {{ MAX_FILE_MB }} MB
                     </div>
@@ -501,6 +569,9 @@
                           </el-tooltip>
                           <el-popconfirm
                             :title="f._pending ? '确定移除该文件？' : '确定删除该附件？'"
+                            :icon="null"
+                            :hide-icon="true"
+                            popper-class="confirm-inline-popconfirm"
                             @confirm="onRemoveFile(f)"
                           >
                             <template #reference>
@@ -551,18 +622,22 @@ import {
   updateAsset,
   deleteAsset,
   listAssetClasses,
+  listOrgUnits,
   previewNextCode,
+  exportLedger,
   listAssetFiles,
   uploadAssetFile,
   deleteAssetFile,
 } from '../api/assets'
 import AssetQrDialog from './AssetQrDialog.vue'
+import AssetImportDialog from './AssetImportDialog.vue'
 const emit = defineEmits(['change'])
 
 const list = ref([])
 const total = ref(0)
 const loading = ref(false)
 const assetClasses = ref([])
+const orgUnits = ref([])
 
 const query = reactive({
   page: 1,
@@ -571,6 +646,8 @@ const query = reactive({
   status: '',
   category: '',
   asset_class: '',
+  org_code: '',
+  access_level: '',
 })
 
 const keywordLabel = computed(() => Array.from('Keyword'))
@@ -583,9 +660,39 @@ function fmtDate(v) {
 async function loadClasses() {
   try {
     assetClasses.value = await listAssetClasses()
+    orgUnits.value = await listOrgUnits()
   } catch {
     /* 错误已提示 */
   }
+}
+
+function orgName(code) {
+  const hit = orgUnits.value.find((o) => o.code === code)
+  return hit ? hit.name : (code || '—')
+}
+
+function accessName(level) {
+  return (
+    {
+      general: '普通',
+      contract: '合同',
+      finance: '财务',
+      hr: '人事',
+      confidential: '机密',
+    }[level || 'general'] || level || '普通'
+  )
+}
+
+function accessTag(level) {
+  return (
+    {
+      general: '',
+      contract: 'info',
+      finance: 'warning',
+      hr: 'success',
+      confidential: 'danger',
+    }[level || 'general'] || ''
+  )
 }
 
 async function loadList() {
@@ -613,8 +720,40 @@ function onReset() {
   query.status = ''
   query.category = ''
   query.asset_class = ''
+  query.org_code = ''
+  query.access_level = ''
   query.page = 1
   loadList()
+}
+
+async function downloadLedger(params) {
+  const blob = await exportLedger(params)
+  const suffix = params.scope === 'month'
+    ? `${params.year}-${String(params.month).padStart(2, '0')}`
+    : String(params.year)
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `archive-ledger-${suffix}.csv`
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  URL.revokeObjectURL(url)
+  toast.success('台账已生成')
+}
+
+function onExportYearLedger() {
+  const now = new Date()
+  downloadLedger({ scope: 'year', year: now.getFullYear() })
+}
+
+function onExportMonthLedger() {
+  const now = new Date()
+  downloadLedger({
+    scope: 'month',
+    year: now.getFullYear(),
+    month: now.getMonth() + 1,
+  })
 }
 
 function statusTag(status) {
@@ -624,6 +763,10 @@ function statusTag(status) {
       闲置: 'info',
       维修: 'warning',
       报废: 'danger',
+      归档: 'success',
+      待归档: 'info',
+      借阅中: 'warning',
+      作废: 'danger',
     }[status] || ''
   )
 }
@@ -635,6 +778,10 @@ function statusKey(status) {
       闲置: 'idle',
       维修: 'repair',
       报废: 'scrap',
+      归档: 'active',
+      待归档: 'idle',
+      借阅中: 'repair',
+      作废: 'scrap',
     }[status] || 'active'
   )
 }
@@ -644,25 +791,25 @@ const editing = ref(null)
 const formRef = ref()
 const saving = ref(false)
 const genLoading = ref(false)
-const fileList = ref([])         // 编辑模式：服务端已存的附件（含 id/file_url 等）
-const pendingFiles = ref([])     // 新增模式：暂存待上传的本地文件 { tempId, raw, filename, size, created_at }
+const fileList = ref([])         // 编辑模式：服务端已存的、当前还在的附件
+const pendingFiles = ref([])     // 待上传（新增/编辑都用）：{ tempId, raw, filename, size, created_at }
+const pendingDeletes = ref([])   // 编辑模式下被用户点 X 但尚未保存的已有附件：{ id, filename }
 const uploading = ref(false)
 
 const MAX_FILE_MB = 50
 
-// 视图层统一展示：编辑模式用 fileList，新增模式用 pendingFiles
-const displayFiles = computed(() =>
-  editing.value
-    ? fileList.value
-    : pendingFiles.value.map((f) => ({
-        id: f.tempId,
-        filename: f.filename,
-        size: f.size,
-        created_at: f.created_at,
-        file_url: '',          // 暂存阶段无 URL
-        _pending: true,
-      })),
-)
+// 视图层统一展示：先展示「待上传」（新加的浮在最上面），再展示已存在的真实附件
+const displayFiles = computed(() => {
+  const pending = pendingFiles.value.map((f) => ({
+    id: f.tempId,
+    filename: f.filename,
+    size: f.size,
+    created_at: f.created_at,
+    file_url: '',
+    _pending: true,
+  }))
+  return editing.value ? [...pending, ...fileList.value] : pending
+})
 
 function humanSize(bytes) {
   if (!bytes && bytes !== 0) return '—'
@@ -714,19 +861,7 @@ async function onPickFile(uploadFile) {
     toast.error(`文件过大，单文件最大 ${MAX_FILE_MB} MB`)
     return
   }
-  // 编辑模式：直接上传到 COS
-  if (editing.value) {
-    uploading.value = true
-    try {
-      const created = await uploadAssetFile(editing.value.id, raw)
-      fileList.value.unshift(created)
-      toast.success(`已上传：${created.filename}`)
-    } finally {
-      uploading.value = false
-    }
-    return
-  }
-  // 新增模式：暂存到内存，等创建资产成功后统一上传
+  // 新增 / 编辑模式都一律暂存到内存，等点击「保存修改 / 确定新增」后再统一上传到 COS
   pendingFiles.value.unshift({
     tempId: `tmp-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     raw,
@@ -738,12 +873,20 @@ async function onPickFile(uploadFile) {
 }
 
 async function onRemoveFile(f) {
-  // 暂存文件：直接从内存移除
+  // 待上传的暂存文件：直接从内存移除（还没传到 COS）
   if (f._pending) {
     pendingFiles.value = pendingFiles.value.filter((x) => x.tempId !== f.id)
     toast.success('已移除')
     return
   }
+  // 已存在的真实附件：编辑模式下只标记待删除，等点击保存才真正调 COS 删除
+  if (editing.value) {
+    pendingDeletes.value.push({ id: f.id, filename: f.filename })
+    fileList.value = fileList.value.filter((x) => x.id !== f.id)
+    toast.info(`已标记删除：${f.filename}（保存后生效）`)
+    return
+  }
+  // 兜底（理论上不会进到这个分支）
   await deleteAssetFile(editing.value.id, f.id)
   fileList.value = fileList.value.filter((x) => x.id !== f.id)
   toast.success('附件已删除')
@@ -761,7 +904,9 @@ function triggerUploadPick(e) {
 function emptyForm() {
   return {
     asset_code: '',
+    org_code: 'DGCD',
     asset_class: '',
+    access_level: 'general',
     category: '',
     brand: '',
     model: '',
@@ -774,7 +919,7 @@ function emptyForm() {
     location: '',
     owner: '',
     department: '',
-    status: '在用',
+    status: '归档',
     remark: '',
   }
 }
@@ -782,8 +927,9 @@ function emptyForm() {
 const form = reactive(emptyForm())
 
 const rules = {
-  asset_class: [{ required: true, message: '请选择资产大类', trigger: [] }],
-  category: [{ required: true, message: '请输入资产分类', trigger: [] }],
+  org_code: [{ required: true, message: '请选择公司', trigger: [] }],
+  asset_class: [{ required: true, message: '请选择文件分类', trigger: [] }],
+  category: [{ required: true, message: '请输入档案类别', trigger: [] }],
 }
 
 function resetForm() {
@@ -795,6 +941,7 @@ function openCreate() {
   resetForm()
   fileList.value = []
   pendingFiles.value = []
+  pendingDeletes.value = []
   dialogVisible.value = true
   nextTick(() => formRef.value?.clearValidate())
 }
@@ -803,10 +950,13 @@ function openEdit(row) {
   editing.value = row
   fileList.value = []
   pendingFiles.value = []
+  pendingDeletes.value = []
   loadFiles()
   Object.assign(form, {
     asset_code: row.asset_code,
+    org_code: row.org_code || 'DGCD',
     asset_class: row.asset_class || '',
+    access_level: row.access_level || 'general',
     category: row.category || '',
     brand: row.brand || '',
     model: row.model || '',
@@ -819,7 +969,7 @@ function openEdit(row) {
     location: row.location || '',
     owner: row.owner || '',
     department: row.department || '',
-    status: row.status || '在用',
+    status: row.status || '归档',
     remark: row.remark || '',
   })
   dialogVisible.value = true
@@ -829,24 +979,34 @@ function openEdit(row) {
 function onClassChange() {
   if (!editing.value) {
     form.asset_code = ''
+    form.access_level = {
+      FIN: 'finance',
+      HR: 'hr',
+      CON: 'contract',
+    }[form.asset_class] || 'general'
   }
 }
 
 async function onGenerateCode() {
-  if (!form.asset_class) {
-    toast.warning('请先选择资产大类')
+  if (!form.asset_class || !form.org_code) {
+    toast.warning('请先选择公司和文件分类')
     return
   }
   genLoading.value = true
   try {
-    const params = { asset_class: form.asset_class }
+    const params = { asset_class: form.asset_class, org_code: form.org_code }
     if (form.purchase_date) {
-      const y = new Date(form.purchase_date).getFullYear()
-      if (!Number.isNaN(y)) params.year = y
+      const d = new Date(form.purchase_date)
+      const y = d.getFullYear()
+      const m = d.getMonth() + 1
+      if (!Number.isNaN(y)) {
+        params.year = y
+        params.month = m
+      }
     }
     const res = await previewNextCode(params)
     form.asset_code = res.code
-    toast.success(`已生成编号：${res.code}`)
+    toast.success(`已生成档案编号：${res.code}`)
   } finally {
     genLoading.value = false
   }
@@ -863,38 +1023,68 @@ async function onSubmit() {
     if (editing.value) {
       const { asset_code, ...rest } = payload
       await updateAsset(editing.value.id, rest)
-      toast.success('更新成功')
+      await syncAttachments(editing.value.id, '更新成功')
     } else {
       const created = await createAsset(payload)
-      toast.success(`新增成功，编号：${created.asset_code}`)
-      // 新增模式：上传暂存的附件
-      if (pendingFiles.value.length) {
-        const total = pendingFiles.value.length
-        let ok = 0
-        let fail = 0
-        for (const f of pendingFiles.value) {
-          try {
-            await uploadAssetFile(created.id, f.raw)
-            ok++
-          } catch {
-            fail++
-          }
-        }
-        if (fail === 0) {
-          toast.success(`已上传 ${ok} 个附件`)
-        } else if (ok === 0) {
-          toast.error(`附件全部上传失败（共 ${total} 个）`)
-        } else {
-          toast.warning(`附件上传完成：成功 ${ok}，失败 ${fail}`)
-        }
-        pendingFiles.value = []
-      }
+      await syncAttachments(created.id, `新增成功，档案编号：${created.asset_code}`)
     }
     dialogVisible.value = false
     loadList()
     emit('change')
   } finally {
     saving.value = false
+  }
+}
+
+/**
+ * 把当前 pendingFiles（待上传）/ pendingDeletes（待删除）一次性同步到 COS，
+ * 调用方传入 assetId 以及主操作（创建 / 更新）的成功文案，组合成一条 toast。
+ */
+async function syncAttachments(assetId, mainOkMsg) {
+  const dels = pendingDeletes.value
+  const ups = pendingFiles.value
+
+  let delOk = 0
+  let delFail = 0
+  let upOk = 0
+  let upFail = 0
+
+  for (const d of dels) {
+    try {
+      await deleteAssetFile(assetId, d.id)
+      delOk++
+    } catch {
+      delFail++
+    }
+  }
+  for (const f of ups) {
+    try {
+      await uploadAssetFile(assetId, f.raw)
+      upOk++
+    } catch {
+      upFail++
+    }
+  }
+
+  pendingDeletes.value = []
+  pendingFiles.value = []
+
+  const parts = [mainOkMsg]
+  if (upOk) parts.push(`上传 ${upOk} 个附件`)
+  if (delOk) parts.push(`删除 ${delOk} 个附件`)
+
+  const hasFail = upFail || delFail
+  if (!hasFail) {
+    toast.success(parts.join('，'))
+    return
+  }
+
+  if (upFail) parts.push(`${upFail} 个附件上传失败`)
+  if (delFail) parts.push(`${delFail} 个附件删除失败`)
+  if (upOk + delOk === 0) {
+    toast.error(parts.join('，'))
+  } else {
+    toast.warning(parts.join('，'))
   }
 }
 
@@ -910,6 +1100,15 @@ const qrAsset = ref(null)
 function openQr(row) {
   qrAsset.value = row
   qrVisible.value = true
+}
+
+const importVisible = ref(false)
+function openImport() {
+  importVisible.value = true
+}
+function onImported() {
+  loadList()
+  emit('change')
 }
 
 defineExpose({ loadList })
@@ -1233,18 +1432,52 @@ onMounted(() => {
   filter: brightness(1.05) saturate(1.1);
 }
 
-/* 查询 / 重置 / 新增资产：无背景，金棕色 */
+/* 查询 / 重置 / 新增资产 / Excel 导入：无背景，金棕色 */
 .svg-icon-btn.search-btn,
 .svg-icon-btn.reset-btn,
-.svg-icon-btn.add-btn {
+.svg-icon-btn.add-btn,
+.svg-icon-btn.import-btn {
   padding: 6px;
 }
 .svg-icon-btn.search-btn svg,
 .svg-icon-btn.reset-btn svg,
-.svg-icon-btn.add-btn svg { fill: #8a7355; }
+.svg-icon-btn.add-btn svg,
+.svg-icon-btn.import-btn svg { fill: #8a7355; }
 .svg-icon-btn.search-btn:hover svg,
 .svg-icon-btn.reset-btn:hover svg,
-.svg-icon-btn.add-btn:hover svg { fill: #6e5a40; }
+.svg-icon-btn.add-btn:hover svg,
+.svg-icon-btn.import-btn:hover svg { fill: #6e5a40; }
+.svg-icon-btn.import-btn svg {
+  transform: translateY(-1px);
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: import-btn-breath 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+.svg-icon-btn.import-btn:hover svg {
+  transform: translateY(-1px) scale(1.18) translateX(2px);
+  animation: none;
+}
+.svg-icon-btn.import-btn:active svg {
+  transform: translateY(-1px) scale(0.92);
+  transition-duration: 0.1s;
+  animation: none;
+}
+.ledger-btn {
+  border-color: #d4b89a;
+  color: #6e5a40;
+  background: #fffdf8;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.ledger-btn:hover {
+  border-color: #8a7355;
+  color: #5a4730;
+  background: #fff7e6;
+}
+@keyframes import-btn-breath {
+  0%, 100% { transform: translateY(-1px) translateX(0); }
+  50%       { transform: translateY(-1px) translateX(1.5px); }
+}
 .svg-icon-btn.reset-btn svg { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 .svg-icon-btn.reset-btn:hover svg { transform: rotate(-180deg); }
 .svg-icon-btn.add-btn svg { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -1854,6 +2087,9 @@ onMounted(() => {
 </style>
 
 <style>
+/* ===== 通用确认弹窗（删除资产 / 删除附件 / 移除文件 等单行确认） ===== */
+/* 同时保留 .delete-asset-popconfirm 作为历史别名，避免破坏外部引用 */
+.confirm-inline-popconfirm.el-popper,
 .delete-asset-popconfirm.el-popper {
   min-width: auto !important;
   width: auto !important;
@@ -1864,24 +2100,30 @@ onMounted(() => {
   box-shadow: 0 12px 32px rgba(94, 74, 46, 0.22),
     0 2px 8px rgba(94, 74, 46, 0.08) !important;
 }
+.confirm-inline-popconfirm .el-popconfirm__main,
 .delete-asset-popconfirm .el-popconfirm__main {
   align-items: center;
   white-space: nowrap;
   padding-left: 0 !important;
   margin-bottom: 10px;
 }
+.confirm-inline-popconfirm .el-popconfirm__icon,
+.confirm-inline-popconfirm .el-popconfirm__main > .el-icon,
 .delete-asset-popconfirm .el-popconfirm__icon,
 .delete-asset-popconfirm .el-popconfirm__main > .el-icon {
   display: none !important;
 }
+.confirm-inline-popconfirm .el-popconfirm__main .el-popconfirm__icon + *,
 .delete-asset-popconfirm .el-popconfirm__main .el-popconfirm__icon + * {
   margin-left: 0 !important;
 }
+.confirm-inline-popconfirm .el-popconfirm__action,
 .delete-asset-popconfirm .el-popconfirm__action {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
 }
+.confirm-inline-popconfirm .el-popper__arrow::before,
 .delete-asset-popconfirm .el-popper__arrow::before {
   border-color: rgba(201, 160, 99, 0.6) !important;
 }

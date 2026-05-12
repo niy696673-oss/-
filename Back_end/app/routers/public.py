@@ -17,4 +17,6 @@ def get_public_asset(token: str, db: Session = Depends(get_db)):
     asset = crud.get_asset_by_public_token(db, token)
     if not asset:
         raise HTTPException(status_code=404, detail="资产不存在或链接已失效")
+    if (asset.access_level or "general") not in {"general", "contract"}:
+        raise HTTPException(status_code=404, detail="资产不存在或链接已失效")
     return asset

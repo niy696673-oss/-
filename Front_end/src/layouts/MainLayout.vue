@@ -85,7 +85,7 @@ const user = ref(getUser())
 const unreadCount = ref(0)
 
 const tabs = [
-  { key: 'assets', label: '资产表', path: '/dashboard' },
+  { key: 'assets', label: '档案库', path: '/dashboard' },
   { key: 'overview', label: '总览', path: '/overview' },
   { key: 'message', label: '日志', path: '/messages' },
 ]

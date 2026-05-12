@@ -30,6 +30,9 @@ class User(Base):
     nickname: Mapped[str | None] = mapped_column(
         String(64), nullable=True, comment="昵称"
     )
+    role: Mapped[str | None] = mapped_column(
+        String(32), nullable=True, index=True, comment="权限角色：admin/hr/finance/contract/user"
+    )
     is_active: Mapped[bool] = mapped_column(default=True, comment="是否启用")
     created_at: Mapped[datetime] = mapped_column(
         DateTime, server_default=func.now()
@@ -44,17 +47,26 @@ class Asset(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     asset_code: Mapped[str] = mapped_column(
         String(64), unique=True, index=True,
-        comment="资产编号，例如 DG-IT-2026-000123-X",
+        comment="档案编号，例如 DGCD-CON-202605-001",
     )
     public_token: Mapped[str | None] = mapped_column(
         String(48), unique=True, index=True, nullable=True,
         comment="公开访问 token，用于二维码 URL",
     )
+    org_code: Mapped[str | None] = mapped_column(
+        String(8), nullable=True, index=True, comment="公司编码：DGCD/DGHN"
+    )
     asset_class: Mapped[str] = mapped_column(
-        String(8), index=True, comment="资产大类代码，例如 IT/OF/VH",
+        String(8), index=True, comment="文件分类代码，例如 ADM/CON/FIN/HR",
+    )
+    access_level: Mapped[str | None] = mapped_column(
+        String(32),
+        nullable=True,
+        index=True,
+        comment="权限级别：general/contract/finance/hr/confidential",
     )
     category: Mapped[str] = mapped_column(
-        String(64), index=True, comment="资产分类，例如 笔记本电脑/显示器/办公家具"
+        String(64), index=True, comment="档案类别，例如 合同/通知/凭证"
     )
     brand: Mapped[str | None] = mapped_column(
         String(64), nullable=True, index=True, comment="品牌"
@@ -90,8 +102,8 @@ class Asset(Base):
         String(64), nullable=True, comment="所属部门"
     )
     status: Mapped[str] = mapped_column(
-        String(32), default="在用", index=True,
-        comment="状态：在用/闲置/维修/报废",
+        String(32), default="归档", index=True,
+        comment="状态：归档/待归档/借阅中/作废",
     )
     remark: Mapped[str | None] = mapped_column(
         String(255), nullable=True, comment="备注"

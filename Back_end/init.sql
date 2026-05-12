@@ -1,8 +1,8 @@
 -- 初始化资产管理数据库
 CREATE DATABASE IF NOT EXISTS asset_management
     DEFAULT CHARACTER SET utf8mb4
-    DEFAULT COLLATE utf8mb4_unicode_ci;
-
+    DEFAULT COLLATE utf8mb4_unicod_ci;
+e
 USE asset_management;
 
 -- 表结构由 SQLAlchemy 在应用启动时自动创建/迁移。

@@ -4,12 +4,11 @@ from datetime import datetime
 from typing import Optional, Tuple
 
 from fastapi import HTTPException
-from sqlalchemy import or_, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
 from . import asset_code as code_util
 from . import models, schemas
-from .config import get_settings
 
 
 def _new_public_token() -> str:
@@ -24,8 +23,12 @@ def list_assets(
     status: Optional[str] = None,
     category: Optional[str] = None,
     asset_class: Optional[str] = None,
+    org_code: Optional[str] = None,
+    access_level: Optional[str] = None,
+    current_user: Optional[models.User] = None,
 ) -> Tuple[int, list[models.Asset]]:
     stmt = select(models.Asset)
+    stmt = apply_archive_permission(stmt, current_user)
     if keyword:
         like = f"%{keyword}%"
         stmt = stmt.where(
@@ -35,6 +38,8 @@ def list_assets(
                 models.Asset.model.like(like),
                 models.Asset.serial_number.like(like),
                 models.Asset.owner.like(like),
+                models.Asset.supplier.like(like),
+                models.Asset.department.like(like),
             )
         )
     if status:
@@ -43,8 +48,12 @@ def list_assets(
         stmt = stmt.where(models.Asset.category == category)
     if asset_class:
         stmt = stmt.where(models.Asset.asset_class == asset_class.upper())
+    if org_code:
+        stmt = stmt.where(models.Asset.org_code == org_code.upper())
+    if access_level:
+        stmt = stmt.where(models.Asset.access_level == access_level)
 
-    total = len(db.execute(stmt).scalars().all())
+    total = db.execute(select(func.count()).select_from(stmt.subquery())).scalar_one()
     stmt = (
         stmt.order_by(models.Asset.id.desc())
         .offset((page - 1) * page_size)
@@ -52,6 +61,76 @@ def list_assets(
     )
     items = db.execute(stmt).scalars().all()
     return total, list(items)
+
+
+def user_role(user: Optional[models.User]) -> str:
+    if not user:
+        return "user"
+    role = (getattr(user, "role", None) or "").strip().lower()
+    if role:
+        return role
+    username = (user.username or "").lower()
+    if username in {"dail", "admin", "xingzheng"}:
+        return "admin"
+    if "finance" in username or "caiwu" in username:
+        return "finance"
+    if username in {"hr", "renshi"} or "hr" in username:
+        return "hr"
+    if "contract" in username or "hetong" in username:
+        return "contract"
+    return "user"
+
+
+def allowed_access_levels(user: Optional[models.User]) -> set[str]:
+    role = user_role(user)
+    if role == "admin":
+        return {"general", "contract", "finance", "hr", "confidential"}
+    if role == "finance":
+        return {"general", "contract", "finance"}
+    if role == "hr":
+        return {"general", "contract", "hr"}
+    if role == "contract":
+        return {"general", "contract"}
+    return {"general"}
+
+
+def apply_archive_permission(stmt, user: Optional[models.User]):
+    levels = allowed_access_levels(user)
+    return stmt.where(
+        or_(
+            models.Asset.access_level.is_(None),
+            models.Asset.access_level.in_(levels),
+        )
+    )
+
+
+def can_access_asset(user: Optional[models.User], asset: models.Asset) -> bool:
+    level = (asset.access_level or "general").lower()
+    return level in allowed_access_levels(user)
+
+
+def ledger_assets(
+    db: Session,
+    *,
+    scope: str,
+    year: int,
+    month: Optional[int] = None,
+    current_user: Optional[models.User] = None,
+) -> list[models.Asset]:
+    date_col = func.coalesce(models.Asset.purchase_date, models.Asset.created_at)
+    stmt = select(models.Asset)
+    stmt = apply_archive_permission(stmt, current_user)
+    stmt = stmt.where(func.year(date_col) == year)
+    if scope == "month":
+        if month is None:
+            raise HTTPException(status_code=400, detail="月度台账必须指定 month")
+        stmt = stmt.where(func.month(date_col) == month)
+    stmt = stmt.order_by(
+        models.Asset.org_code.asc(),
+        models.Asset.asset_class.asc(),
+        models.Asset.asset_code.asc(),
+    )
+    return list(db.execute(stmt).scalars().all())
 
 
 def get_asset(db: Session, asset_id: int) -> Optional[models.Asset]:
@@ -93,35 +172,49 @@ def regenerate_public_token(db: Session, asset: models.Asset) -> models.Asset:
 
 
 def create_asset(db: Session, payload: schemas.AssetCreate) -> models.Asset:
-    settings = get_settings()
     data = payload.model_dump()
 
+    org_code = (data.get("org_code") or "DGCD").upper().strip()
+    try:
+        org_code = code_util.normalize_org(org_code)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+    data["org_code"] = org_code
+
     asset_class = (data.get("asset_class") or "").upper().strip()
-    if not asset_class:
-        raise HTTPException(status_code=400, detail="资产大类不能为空")
+    try:
+        asset_class = code_util.normalize_class(asset_class)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
     data["asset_class"] = asset_class
+    data["access_level"] = (data.get("access_level") or _default_access_level(asset_class)).strip()
 
     code = (data.get("asset_code") or "").strip().upper()
     if not code:
-        year = (
-            data["purchase_date"].year
+        period = (
+            data["purchase_date"].strftime("%Y%m")
             if data.get("purchase_date")
-            else datetime.now().year
+            else datetime.now().strftime("%Y%m")
         )
         code = code_util.generate_next_code(
-            db, settings.org_code, asset_class, year
+            db, org_code, asset_class, period
         )
     else:
         if not code_util.is_valid_code(code):
             raise HTTPException(
                 status_code=400,
-                detail="资产编号格式或校验位不正确，请使用「自动生成」或参照规则填写",
+                detail="档案编号格式不正确，请使用「自动生成」或参照 DGCD-CON-202605-001 格式填写",
             )
         parsed = code_util.parse_code(code)
+        if parsed and parsed["org"] != org_code:
+            raise HTTPException(
+                status_code=400,
+                detail=f"档案编号中的公司({parsed['org']})与所选公司({org_code})不一致",
+            )
         if parsed and parsed["asset_class"] != asset_class:
             raise HTTPException(
                 status_code=400,
-                detail=f"资产编号中的大类({parsed['asset_class']})与所选大类({asset_class})不一致",
+                detail=f"档案编号中的分类({parsed['asset_class']})与所选分类({asset_class})不一致",
             )
     data["asset_code"] = code
     data["public_token"] = _new_public_token()
@@ -133,10 +226,30 @@ def create_asset(db: Session, payload: schemas.AssetCreate) -> models.Asset:
     return asset
 
 
+def _default_access_level(asset_class: str) -> str:
+    return {
+        "FIN": "finance",
+        "HR": "hr",
+        "CON": "contract",
+    }.get(asset_class, "general")
+
+
 def update_asset(
     db: Session, asset: models.Asset, payload: schemas.AssetUpdate
 ) -> models.Asset:
     data = payload.model_dump(exclude_unset=True)
+    if "org_code" in data and data["org_code"]:
+        try:
+            data["org_code"] = code_util.normalize_org(data["org_code"])
+        except ValueError as e:
+            raise HTTPException(status_code=400, detail=str(e)) from e
+    if "asset_class" in data and data["asset_class"]:
+        try:
+            data["asset_class"] = code_util.normalize_class(data["asset_class"])
+        except ValueError as e:
+            raise HTTPException(status_code=400, detail=str(e)) from e
+    if "access_level" in data and not data["access_level"]:
+        data["access_level"] = None
     for key, value in data.items():
         setattr(asset, key, value)
     db.commit()
